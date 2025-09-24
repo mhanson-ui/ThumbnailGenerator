@@ -1,0 +1,204 @@
+
+## Final Optimized Generative Style Guide
+
+### **1. Video Game Style**
+* [cite_start]**Core Concept:** A hyper-realistic, dynamic sports video game cover like Madden NFL[cite: 95].
+* [cite_start]**Optimized Keywords:** `Madden NFL 2K cover art`, `epic cinematic lighting`, `dramatic lens flares`, `cosmic nebula background`, `glowing particle effects`, `hyper-realistic character render`, `intense action pose`[cite: 96].
+* **Style Parameters:**
+    * `background_theme`: (string) - Defines the background environment. [cite_start]Ex: "cosmic nebula," "fiery stadium," "cyberpunk city"[cite: 4, 312].
+
+### **2. Gradient Style**
+* [cite_start]**Core Concept:** A clean, modern graphic featuring a player cutout on a simple gradient background[cite: 98].
+* [cite_start]**Optimized Keywords:** `clean player cutout`, `vibrant two-tone gradient background`, `dramatic colored rim lighting`, `minimalist`, `glowing geometric accents`, `professional studio lighting`[cite: 99].
+* **Style Parameters:**
+    * `color_1`: (string) - The starting color of the gradient. [cite_start]Ex: "#0053DE"[cite: 7, 315].
+    * `color_2`: (string) - The ending color of the gradient. [cite_start]Ex: "#C8102E"[cite: 8, 316].
+
+### **3. Hi-Contrast Style**
+* [cite_start]**Core Concept:** A gritty, dramatic, high-energy photo with extreme lights and darks[cite: 101].
+* [cite_start]**Optimized Keywords:** `extreme high-contrast`, `hard flash photography`, `crushed blacks`, `blown-out highlights`, `deep shadows`, `saturated colors`, `gritty`, `intense stadium night lighting`[cite: 102].
+* **Style Parameters:**
+    * `intensity`: (enum) - Adjusts the harshness of the contrast. [cite_start]Ex: "standard," "cinematic," "extreme"[cite: 11, 319].
+
+### **4. Comic Book Style**
+* [cite_start]**Core Concept:** Transform the photo into a dynamic, high-impact American superhero comic book panel with bold graphics and dramatic visual effects[cite: 104].
+* [cite_start]**Optimized Keywords:** `American superhero comic book art`, `bold thick black ink outlines`, `vibrant cel-shaded colors`, `Ben-Day dot halftone pattern`, `dynamic action lines and motion streaks`, `Kirby Krackle energy effects`, `pop art aesthetics`, `graphic novel art style`, `dramatic lighting and shadows`, `high contrast colors`, `superhero poster style`, `action-packed composition`, `NO PHOTOGRAPHIC ELEMENTS`[cite: 105].
+* **Style Parameters:**
+    * `era`: (enum) - Sets the artistic period of the comic style. [cite_start]Ex: "modern superhero," "golden age," "manga"[cite: 14, 322].
+
+### **5. Spotlight Style**
+* [cite_start]**Core Concept:** A single player isolated in darkness, dramatically lit by a single, focused light source[cite: 107].
+* [cite_start]**Optimized Keywords:** `theatrical spotlight`, `chiaroscuro lighting`, `player isolated on pitch-black background`, `high-drama`, `single overhead light source`, `rim lighting`[cite: 108].
+* **Style Parameters:**
+    * `light_direction`: (enum) - Controls where the main light source comes from. [cite_start]Ex: "overhead," "side," "front-facing"[cite: 17, 325].
+
+### **6. Players Only Graphic Style**
+* [cite_start]**Core Concept:** A dynamic sports graphic composition with player cutouts, logos, and text elements[cite: 110].
+* [cite_start]**Optimized Keywords:** `dynamic sports graphic poster`, `multiple player cutouts`, `bold team logos`, `abstract geometric shapes`, `aggressive typography`, `team colors`, `professional layout`[cite: 111].
+* **Style Parameters:**
+    * `background_elements`: (enum) - Adds graphic elements. [cite_start]Ex: "none" (for minimalist), "team logos and abstract shapes" (for graphic)[cite: 20, 21, 328].
+
+### **7. Painterly Style**
+* [cite_start]**Core Concept:** Transform the subject into a classic oil painting with visible brushstrokes, impasto texture, and traditional painting techniques[cite: 113].
+* [cite_start]**Optimized Keywords:** `classic oil painting`, `visible brushstrokes and impasto texture`, `thick paint application`, `canvas texture`, `traditional painting techniques`, `dramatic lighting`, `hand-painted appearance`, `artistic brushwork`[cite: 114].
+* **Style Parameters:**
+    * `artist_style`: (string) - Mimics the style of a famous painter. [cite_start]Ex: "Van Gogh," "Rembrandt," "Monet"[cite: 24, 331].
+
+### **8. SportsNet Style**
+* [cite_start]**Core Concept:** An authentic on-screen graphic from a professional sports broadcast like ESPN[cite: 116].
+* [cite_start]**Optimized Keywords:** `live ESPN broadcast graphics package`, `on-screen UI`, `score bug`, `player stat box with headshot`, `futuristic digital interface`, `professional sports network branding`[cite: 117].
+* **Style Parameters:**
+    * `network_brand`: (enum) - Changes the branding elements of the UI. [cite_start]Ex: "ESPN," "Fox Sports," "Sky Sports"[cite: 27, 334].
+
+### **9. Black and White Style**
+* [cite_start]**Core Concept:** A dramatic, gritty, and timeless black and white photo with heavy texture[cite: 119].
+* [cite_start]**Optimized Keywords:** `high-contrast black and white`, `gritty photojournalism`, `heavy film grain`, `deep crushed blacks`, `dramatic shadows`, `Ansel Adams style`, `monochrome`[cite: 120].
+* **Style Parameters:**
+    * `grain_intensity`: (enum) - Controls the amount of film grain texture. [cite_start]Ex: "low," "medium," "heavy"[cite: 30, 337].
+
+### **10. Fish Eye Style**
+* [cite_start]**Core Concept:** A dynamic shot captured with an extreme, super-wide fisheye lens[cite: 122].
+* [cite_start]**Optimized Keywords:** `extreme circular fisheye lens photo`, `severe barrel distortion`, `spherical 180-degree perspective`, `ultra wide-angle`, `dynamic action shot`[cite: 123].
+* **Style Parameters:**
+    * `distortion_level`: (enum) - Sets the intensity of the lens effect. [cite_start]Ex: "standard," "extreme circular"[cite: 33, 340].
+
+### **11. Helmet Treatments Style**
+* [cite_start]**Core Concept:** A graphic design piece where the football helmet is the hero element, combined with other effects[cite: 125].
+* [cite_start]**Optimized Keywords:** `football helmet graphic design`, `helmet as central focus`, `double exposure with player portrait`, `grunge texture overlay`, `team logo prominent`, `splash art background`[cite: 126].
+* **Style Parameters:**
+    * `overlay_theme`: (string) - The visual theme to apply to the helmet. [cite_start]Ex: "American flag," "galaxy," "team cityscape"[cite: 36, 343].
+
+### **12. Holographic Projection Style**
+* [cite_start]**Core Concept:** A futuristic, flickering hologram of the player projected in a dark, high-tech environment[cite: 128].
+* [cite_start]**Optimized Keywords:** `flickering holographic projection`, `glowing blue translucent light`, `visible scan lines`, `digital grid background`, `cyberpunk aesthetic`, `UI elements`[cite: 129].
+* **Style Parameters:**
+    * `hologram_color`: (string) - Sets the primary color of the holographic light. [cite_start]Ex: "glowing blue," "glitching red alert"[cite: 39, 346].
+
+### **13. Liquid Metal Style**
+* [cite_start]**Core Concept:** Transform the subject into a highly reflective, chrome-plated surface that acts like a perfect mirror, reflecting its surroundings with crystal clarity[cite: 131].
+* [cite_start]**Optimized Keywords:** `highly reflective chrome surface`, `perfect mirror finish`, `crystal clear reflections`, `flawless reflective surface`, `photorealistic metal shader`, `mirror-like chrome plating`, `dynamic environmental reflections`[cite: 132].
+* **Style Parameters:**
+    * `metal_type`: (enum) - The type of liquid metal. [cite_start]Ex: "chrome," "gold," "molten copper"[cite: 42, 349].
+
+### **14. Layered Papercraft Diorama Style**
+* [cite_start]**Core Concept:** A handmade 3D sports diorama constructed from multiple layers of cut paper, featuring stadium elements, equipment, and sports action with clear depth[cite: 134].
+* [cite_start]**Optimized Keywords:** `Construct a 3D sports papercraft diorama`, `built from multiple layers of thick cardstock`, `stadium elements and sports equipment`, `tangible sense of depth`, `visible soft drop shadows between each layer`, `dimensional macro photography lighting`, `handmade sports shadow box art`, `field lines, goalposts, and equipment details`, `NOT a flat digital collage`[cite: 135].
+* **Style Parameters:**
+    * `paper_style`: (enum) - The type of paper used. [cite_start]Ex: "matte cardstock," "colored construction paper," "white paper"[cite: 44, 352].
+    * `sports_elements`: (enum) - Additional sports elements to include. [cite_start]Ex: "stadium backdrop," "field lines and markings," "equipment details," "crowd silhouettes"[cite: 45, 353].
+
+### **15. Crystalline Growth Style**
+* [cite_start]**Core Concept:** Transform the subject into a crystalline sculpture with sharp, geometric facets that catch and refract light, creating a dazzling prismatic effect[cite: 136].
+* [cite_start]**Optimized Keywords:** `crystalline sculpture with sharp facets`, `geometric crystal facets`, `prismatic light refraction`, `dazzling prismatic effect`, `caustic lighting`, `jewel-like quality`, `faceted crystal structure`[cite: 137].
+* **Style Parameters:**
+    * `crystal_type`: (string) - The type of mineral or crystal. [cite_start]Ex: "raw quartz," "amethyst geode," "blue agate"[cite: 47, 355].
+
+### **16. Claymation Style**
+* [cite_start]**Core Concept:** Transform the subject into a stop-motion claymation character with visible clay texture, sculpting marks, and handmade imperfections[cite: 139].
+* [cite_start]**Optimized Keywords:** `stop-motion claymation character`, `visible clay texture and sculpting marks`, `handmade imperfections and fingerprints`, `matte plasticine material`, `Laika Studios style`, `soft diffused lighting`, `tactile clay surface`, `sculpting tool marks`[cite: 140].
+* **Style Parameters:**
+    * `clay_color_style`: (enum) - Defines the color approach. [cite_start]Ex: "full color," "monochromatic terracotta"[cite: 50, 358].
+
+### **17. Woven Tapestry Style**
+* [cite_start]**Core Concept:** Re-render the entire scene as a single, heavy, medieval woven wall tapestry[cite: 141].
+* [cite_start]**Optimized Keywords:** `medieval woven wall tapestry`, `jacquard loom style`, `visible thick thread texture`, `rich textile detail`, `muted color palette`, `re-rendered as fabric`, `NO PHOTO`[cite: 142].
+* **Style Parameters:**
+    * `era`: (enum) - The historical style of the tapestry. [cite_start]Ex: "medieval," "norse," "modern"[cite: 53, 361].
+
+### **18. Thermal Infrared Style**
+* [cite_start]**Core Concept:** Transform the subject into a thermal imaging visualization with heat map colors showing temperature variations[cite: 144].
+* [cite_start]**Optimized Keywords:** `thermal imaging visualization`, `heat map colors`, `temperature variations`, `red hot spots`, `blue cool zones`, `scientific thermal camera`, `no realistic colors`, `thermal color mapping`[cite: 145].
+* **Style Parameters:**
+    * `color_scheme`: (enum) - The color palette of the heat map. [cite_start]Ex: "classic heat map," "predator vision," "psychedelic"[cite: 56, 364].
+
+### **19. Light Trails (Chrono-Exposure) Style**
+* [cite_start]**Core Concept:** A long-exposure photo that captures the dynamic motion of the player as trails of light[cite: 147].
+* [cite_start]**Optimized Keywords:** `long exposure light trails`, `chrono-photography`, `ghostly motion blur`, `vivid neon light streaks tracing movement`, `dynamic energy flow`[cite: 148].
+* **Style Parameters:**
+    * `trail_color`: (string) - The color of the light trails. [cite_start]Ex: "vivid neon," "white light," "team colors"[cite: 59, 367].
+
+### **20. Neon Noir Style**
+* [cite_start]**Core Concept:** A moody, cinematic scene set on a rainy, neon-drenched cyberpunk city street at night[cite: 150].
+* [cite_start]**Optimized Keywords:** `neon noir cinematic scene`, `rainy cyberpunk city`, `drenched in glowing pink and cyan neon light`, `wet reflective surfaces`, `Blade Runner aesthetic`, `high contrast`, `moody`[cite: 151].
+* **Style Parameters:**
+    * `neon_color_1`: (string) - The primary neon color. [cite_start]Ex: "cyberpunk pink"[cite: 62, 370].
+    * `neon_color_2`: (string) - The secondary neon color. [cite_start]Ex: "electric cyan"[cite: 63, 371].
+
+### **21. Risograph Print Style**
+* [cite_start]**Core Concept:** The image rendered as a vintage, two-color Risograph print with characteristic grain and misaligned layers[cite: 153].
+* [cite_start]**Optimized Keywords:** `2-color Risograph print`, `misaligned color layers`, `heavy halftone grain`, `limited color palette (e.g., blue and red)`, `zene aesthetic`, `printmaking texture`, `NOT a simple filter`[cite: 154].
+* **Style Parameters:**
+    * `color_1`: (string) - The first ink color. [cite_start]Ex: "red"[cite: 65, 373].
+    * `color_2`: (string) - The second ink color. [cite_start]Ex: "blue"[cite: 65, 374].
+
+### **22. Double Exposure Style**
+* [cite_start]**Core Concept:** A symbolic and artistic blend of the player's silhouette with a second, distinct image[cite: 156].
+* [cite_start]**Optimized Keywords:** `photographic double exposure`, `player silhouette blended with [cityscape/forest/nebula]`, `ethereal`, `surreal photography`, `monochromatic overlay`[cite: 157].
+* **Style Parameters:**
+    * `overlay_subject`: (string) - The image to blend with the player. [cite_start]Ex: "New York City skyline," "pine forest," "wolf"[cite: 68, 376].
+
+### **23. Ukiyo-e Woodblock Style**
+* [cite_start]**Core Concept:** Reconstruct the scene as a traditional Japanese Ukiyo-e woodblock print[cite: 159].
+* [cite_start]**Optimized Keywords:** `Japanese Ukiyo-e woodblock print`, `style of Hokusai`, `flat color planes`, `bold expressive outlines`, `traditional patterns`, `re-rendered as woodblock`, `NO PHOTO`[cite: 160].
+* **Style Parameters:**
+    * `artist_style`: (string) - Mimics a specific Ukiyo-e master. [cite_start]Ex: "Hokusai," "Hiroshige"[cite: 71, 379].
+
+### **24. Art Deco Illustration Style**
+* [cite_start]**Core Concept:** Re-imagine the scene as a stylized, luxurious 1920s Art Deco poster[cite: 162].
+* [cite_start]**Optimized Keywords:** `1920s Art Deco poster illustration`, `stylized geometric figures`, `strong vertical lines`, `luxurious metallic gold and black palette`, `Gatsby era`, `re-rendered in Art Deco style`, `NO PHOTO`[cite: 163].
+* **Style Parameters:**
+    * `material_palette`: (string) - The primary materials/colors. [cite_start]Ex: "gold and black," "silver and navy"[cite: 74, 382].
+
+### **25. Stained Glass Window Style**
+* [cite_start]**Core Concept:** The entire image is rebuilt as a luminous, Gothic-style stained glass window[cite: 165].
+* [cite_start]**Optimized Keywords:** `Gothic cathedral stained glass window`, `thick black leaded outlines`, `vibrant illuminated translucent glass`, `light shining through`, `rebuilt as stained glass`, `NO PHOTO`[cite: 166].
+* **Style Parameters:**
+    * `style`: (enum) - The artistic style of the glasswork. [cite_start]Ex: "Gothic cathedral," "Art Nouveau," "modern abstract"[cite: 77, 385].
+
+### **26. Blueprint Schematic Style**
+* [cite_start]**Core Concept:** Transform the subject into a detailed technical engineering blueprint with precise line drawings, measurements, and architectural annotations[cite: 168].
+* [cite_start]**Optimized Keywords:** `technical engineering blueprint`, `detailed line drawings`, `precise measurements and dimensions`, `architectural annotations`, `technical specifications`, `engineering diagrams`, `white lines on cyanotype blue background`, `cross-sectional views`, `technical callouts`, `engineering notation`, `schematic symbols`, `NO PHOTOGRAPHIC ELEMENTS`[cite: 169].
+* **Style Parameters:**
+    * `background_color`: (enum) - The color of the blueprint paper. [cite_start]Ex: "cyanotype blue," "black," "white"[cite: 80, 388].
+
+### **27. Anamorphic Glitch Style**
+* [cite_start]**Core Concept:** A heavy, chaotic, and artistic deconstruction of the image through digital errors[cite: 171].
+* [cite_start]**Optimized Keywords:** `Deconstruct and corrupt the image with a heavy-handed combination of digital glitch art techniques`[cite: 172]. [cite_start]`Generate dramatic **vertical pixel sorting** to create long, flowing streaks of color`[cite: 173]. [cite_start]`Introduce **datamoshing artifacts** that smear and misplace entire blocks of the image`[cite: 174]. `Apply a strong **RGB channel split** and **chromatic aberration** for a disorienting effect. [cite_start]Overlay with authentic **VHS-style scan lines`[cite: 175]. `The final image should look like a critically corrupted file. [cite_start]This is NOT a subtle effect`[cite: 176].
+* **Style Parameters:**
+    * `intensity`: (enum) - The level of digital destruction. [cite_start]Ex: "subtle," "heavy," "total corruption"[cite: 82, 391].
+
+### **28. Voxel Art Style**
+* [cite_start]**Core Concept:** A complete 100% reconstruction of the scene into 3D blocks, with no photographic elements[cite: 177, 294].
+* [cite_start]**Optimized Keywords:** `Complete 100% voxel reconstruction`, `build the scene entirely from 3D pixel blocks`, `style of a Minecraft world`, `Magicavoxel render`, `dynamic isometric perspective`, `Crucially: NO PHOTOGRAPHY, NO 2D FILTER, NO photo elements`[cite: 178].
+* **Style Parameters:**
+    * `environment_theme`: (string) - The setting for the voxel world. [cite_start]Ex: "classic Minecraft overworld," "fantasy castle," "sci-fi moon base"[cite: 83, 84, 394].
+
+### **29. Retrofuturism Style**
+* [cite_start]**Core Concept:** The scene reimagined as an optimistic vision of the future from a specific past era[cite: 395].
+* [cite_start]**Optimized Keywords:** `1950s retrofuturism`, `atompunk aesthetic`, `Googie architecture`, `vintage sci-fi illustration`, `raygun gothic`, `the world of tomorrow`, `full environmental transformation`[cite: 180, 298].
+* **Style Parameters:**
+    * `era`: (enum) - The specific retro-future aesthetic. [cite_start]Ex: "1950s Atom Punk," "1980s synthwave," "Victorian steampunk"[cite: 87, 397].
+
+### **30. Ink Splatter / Sumi-e Style**
+* [cite_start]**Core Concept:** A minimalist and expressive Japanese ink wash painting of the player[cite: 182].
+* [cite_start]**Optimized Keywords:** `Japanese Sumi-e ink wash painting`, `energetic black ink splatters`, `minimalist`, `calligraphy brush strokes`, `Zen aesthetic`, `on textured rice paper`, `NO PHOTO`[cite: 183].
+* **Style Parameters:**
+    * `accent_color`: (string) - Adds a small splash of color. [cite_start]Ex: "none," "a single red stamp," "gold leaf"[cite: 89, 400].
+
+### **31. Ornate Engraving Style**
+* [cite_start]**Core Concept:** Re-render the image in the style of a detailed, classical engraving on steel or currency[cite: 185, 401].
+* [cite_start]**Optimized Keywords:** `classical steel plate engraving`, `banknote illustration style`, `intricate crosshatching lines`, `filigree details`, `intaglio print effect`, `monochromatic`, `re-rendered as engraving`, `NO PHOTO`[cite: 186, 402].
+* **Style Parameters:**
+    * `medium`: (enum) - The material being engraved. [cite_start]Ex: "steel plate," "banknote paper," "woodcut"[cite: 92, 403].
+
+### **32. Topographic Contour Map Style**
+* [cite_start]**Core Concept:** Reconstruct the player's 3D form using only flowing 2D contour lines, like a geographic map[cite: 188, 404].
+* [cite_start]**Optimized Keywords:** `reconstruct subject using topographic contour lines`, `data visualization line art`, `elevation map`, `monochromatic`, `subject defined by lines only`, `NO PHOTO`[cite: 189, 405].
+* **Style Parameters:**
+    * `line_color_style`: (enum) - The color palette for the contour lines. [cite_start]Ex: "monochromatic black," "earth tones," "digital blue"[cite: 94, 406].
+
+### **33. Fubo Style**
+* [cite_start]**Core Concept:** A modern, premium sports broadcast graphic defined by a minimalist black, white, and deep reddish-orange palette[cite: 191, 407].
+* [cite_start]**Optimized Keywords:** `Fubo sports broadcast graphic`, `dark mode aesthetic`, `vibrant deep reddish-orange accents`, `sharp angular graphics`, `clean player cutout`, `professional UI layout`[cite: 192, 408].
+* **Style Parameters:**
+    * `accent_color`: (string) - Overrides the default reddish-orange. [cite_start]Ex: "#FF4500" (default), "team primary color"[cite: 409].

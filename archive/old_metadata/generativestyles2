@@ -1,0 +1,175 @@
+
+
+### **Optimized Generative Style Guide v2.0**
+
+#### **Core Styles**
+
+**1. Video Game Style**
+* **Core Concept:** A hyper-realistic, dynamic sports video game cover like Madden NFL.
+* **Optimized Keywords:** `Madden NFL 2K cover art`, `epic cinematic lighting`, `dramatic lens flares`, `cosmic nebula background`, `glowing particle effects`, `hyper-realistic character render`, `intense action pose`.
+* **Rationale:** Uses specific brand names (`Madden`, `2K`) as powerful style anchors and focuses on cinematic, high-energy terms.
+
+**2. Gradient Style**
+* **Core Concept:** A clean, modern graphic featuring a player cutout on a simple gradient background.
+* **Optimized Keywords:** `clean player cutout`, `vibrant two-tone gradient background`, `dramatic colored rim lighting`, `minimalist`, `glowing geometric accents`, `professional studio lighting`.
+* **Rationale:** More specific instructions like `two-tone gradient` and `colored rim lighting` provide clearer direction than generic terms.
+
+**3. Hi-Contrast Style**
+* **Core Concept:** A gritty, dramatic, high-energy photo with extreme lights and darks.
+* **Optimized Keywords:** `extreme high-contrast`, `hard flash photography`, `crushed blacks`, `blown-out highlights`, `deep shadows`, `saturated colors`, `gritty`, `intense stadium night lighting`.
+* **Rationale:** Uses stronger, more technical photographic terms (`hard flash`, `blown-out highlights`) to achieve a more authentic and less processed look.
+
+**4. Comic Book Style**
+* **Core Concept:** Transform the photo into a dynamic, modern American superhero comic book panel.
+* **Optimized Keywords:** `American superhero comic book art`, `bold ink outlines`, `vibrant cel-shaded colors`, `Ben-Day dot pattern`, `dynamic action lines`, `Kirby Krackle energy`, `NO PHOTO`.
+* **Rationale:** `NO PHOTO` and specific comic terms (`cel-shaded`, `Kirby Krackle`) force a full reconstruction, preventing a simple filter.
+
+**5. Spotlight Style**
+* **Core Concept:** A single player isolated in darkness, dramatically lit by a single, focused light source.
+* **Optimized Keywords:** `theatrical spotlight`, `chiaroscuro lighting`, `player isolated on pitch-black background`, `high-drama`, `single overhead light source`, `rim lighting`.
+* **Rationale:** `Chiaroscuro` is a powerful artistic term that instructs the AI on the dramatic use of light and shadow.
+
+**6. Players Only Graphic Style**
+* **Core Concept:** A dynamic sports graphic composition with player cutouts, logos, and text elements.
+* **Optimized Keywords:** `dynamic sports graphic poster`, `multiple player cutouts`, `bold team logos`, `abstract geometric shapes`, `aggressive typography`, `team colors`, `professional layout`.
+* **Rationale:** Focuses on graphic design principles (`composition`, `layout`, `typography`) to generate a poster-like image.
+
+**7. Painterly Style**
+* **Core Concept:** A classic, physical oil painting with visible, textured brushwork, evoking a museum masterpiece.
+* **Optimized Keywords:** `masterpiece oil painting`, `thick impasto brushstrokes`, `palette knife texture`, `heavy canvas texture`, `style of Rembrandt`, `dramatic chiaroscuro lighting`, `analogue painting`, `NOT a digital filter`.
+* **Rationale:** Emphasizes physical, analogue techniques (`impasto`, `palette knife`) and uses a negative prompt (`NOT a digital filter`) to ensure an authentic result.
+
+**8. SportsNet Style**
+* **Core Concept:** An authentic on-screen graphic from a professional sports broadcast like ESPN.
+* **Optimized Keywords:** `live ESPN broadcast graphics package`, `on-screen UI`, `score bug`, `player stat box with headshot`, `futuristic digital interface`, `professional sports network branding`.
+* **Rationale:** Specifies the exact UI components (`score bug`, `stat box`) for a much more realistic and detailed broadcast look.
+
+**9. Black and White Style**
+* **Core Concept:** A dramatic, gritty, and timeless black and white photo with heavy texture.
+* **Optimized Keywords:** `high-contrast black and white`, `gritty photojournalism`, `heavy film grain`, `deep crushed blacks`, `dramatic shadows`, `Ansel Adams style`, `monochrome`.
+* **Rationale:** Moves beyond simple desaturation by specifying a mood (`photojournalism`) and texture (`heavy film grain`).
+
+**10. Fish Eye Style**
+* **Core Concept:** A dynamic shot captured with an extreme, super-wide fisheye lens.
+* **Optimized Keywords:** `extreme circular fisheye lens photo`, `severe barrel distortion`, `spherical 180-degree perspective`, `ultra wide-angle`, `dynamic action shot`.
+* **Rationale:** Uses more extreme and technical terms (`severe barrel distortion`, `circular fisheye`) to push the effect for a more dramatic output.
+
+**11. Helmet Treatments Style**
+* **Core Concept:** A graphic design piece where the football helmet is the hero element, combined with other effects.
+* **Optimized Keywords:** `football helmet graphic design`, `helmet as central focus`, `double exposure with player portrait`, `grunge texture overlay`, `team logo prominent`, `splash art background`.
+* **Rationale:** Clearly defines the helmet as the main subject and provides specific, popular design treatments to apply to it.
+
+---
+#### **Advanced Styles**
+
+**12. Holographic Projection Style**
+* **Core Concept:** A futuristic, flickering hologram of the player projected in a dark, high-tech environment.
+* **Optimized Keywords:** `flickering holographic projection`, `glowing blue translucent light`, `visible scan lines`, `digital grid background`, `cyberpunk aesthetic`, `UI elements`.
+* **Rationale:** Focuses on the specific visual artifacts of a hologram (`scan lines`, `flickering`) for greater realism.
+
+**13. Liquid Metal Style**
+* **Core Concept:** The player is transformed into a T-1000-style figure of flowing, reflective liquid chrome.
+* **Optimized Keywords:** `sculpted from liquid chrome`, `molten mercury`, `dynamic fluid ripples`, `flawless reflective surface`, `biomorphic`, `photorealistic metal shader`, `NO PHOTO`.
+* **Rationale:** Uses more evocative materials (`molten mercury`) and commands a full transformation with `sculpted from` and `NO PHOTO`.
+
+**14. Layered Papercraft Diorama Style**
+Core Concept: A handmade 3D diorama constructed from multiple layers of cut paper, with a clear sense of depth.
+
+Optimized Keywords: Construct a 3D papercraft diorama, built from multiple layers of thick cardstock, tangible sense of depth, visible soft drop shadows between each layer, dimensional macro photography lighting, handmade shadow box art, NOT a flat digital collage.
+
+**15. Crystalline Growth Style**
+* **Core Concept:** The player is a powerful, solid statue sculpted from massive, glowing crystals.
+* **Optimized Keywords:** `solid statue sculpted from crystal`, `massive interlocking geode`, `luminescent internal glow`, `sharp geometric facets`, `prismatic light refraction`, `caustic lighting`, `NOT frost`.
+* **Rationale:** Commands a full reconstruction as a `solid statue` and uses `NOT frost` to prevent a weak surface effect.
+
+**16. Claymation Style**
+Core Concept: Apply a photorealistic clay material to the player, keeping their realistic proportions while adding subtle handmade imperfections.
+
+Optimized Keywords: Apply a photorealistic clay material shader, render as a high-detail stop-motion puppet, style of a Laika film, matte plasticine texture, subtle fingerprint whorls and sculpting tool marks, softbox studio lighting, Crucially: MAINTAIN realistic anatomy and proportions.
+
+**17. Woven Tapestry Style**
+* **Core Concept:** Re-render the entire scene as a single, heavy, medieval woven wall tapestry.
+* **Optimized Keywords:** `medieval woven wall tapestry`, `jacquard loom style`, `visible thick thread texture`, `rich textile detail`, `muted color palette`, `re-rendered as fabric`, `NO PHOTO`.
+* **Rationale:** Forces a full re-render of the entire image into a new medium (`fabric`) with specific textural keywords.
+
+**18. Thermal Infrared Style**
+* **Core Concept:** The scene viewed through a vibrant, psychedelic thermal imaging camera.
+* **Optimized Keywords:** `thermal imaging camera view`, `vibrant heat map colors`, `glowing hot spots`, `Predator vision`, `psychedelic`, `scientific visualization`, `no realistic colors`.
+* **Rationale:** `Predator vision` is a powerful pop-culture anchor. `No realistic colors` ensures a complete stylistic shift.
+
+**19. Light Trails (Chrono-Exposure) Style**
+* **Core Concept:** A long-exposure photo that captures the dynamic motion of the player as trails of light.
+* **Optimized Keywords:** `long exposure light trails`, `chrono-photography`, `ghostly motion blur`, `vivid neon light streaks tracing movement`, `dynamic energy flow`.
+* **Rationale:** Focuses on the core action (`tracing movement`) to create a more dynamic and less blurry result.
+
+**20. Neon Noir Style**
+* **Core Concept:** A moody, cinematic scene set on a rainy, neon-drenched cyberpunk city street at night.
+* **Optimized Keywords:** `neon noir cinematic scene`, `rainy cyberpunk city`, `drenched in glowing pink and cyan neon light`, `wet reflective surfaces`, `Blade Runner aesthetic`, `high contrast`, `moody`.
+* **Rationale:** Creates a full environment transformation by specifying weather (`rainy`), location (`cyberpunk city`), and a strong aesthetic anchor (`Blade Runner`).
+
+**21. Risograph Print Style**
+* **Core Concept:** The image rendered as a vintage, two-color Risograph print with characteristic grain and misaligned layers.
+* **Optimized Keywords:** `2-color Risograph print`, `misaligned color layers`, `heavy halftone grain`, `limited color palette (e.g., blue and red)`, `zene aesthetic`, `printmaking texture`, `NOT a simple filter`.
+* **Rationale:** Specifying the number of colors (`2-color`) and the key imperfection (`misaligned layers`) is crucial for an authentic look.
+
+**22. Double Exposure Style**
+* **Core Concept:** A symbolic and artistic blend of the player's silhouette with a second, distinct image.
+* **Optimized Keywords:** `photographic double exposure`, `player silhouette blended with [cityscape/forest/nebula]`, `ethereal`, `surreal photography`, `monochromatic overlay`.
+* **Rationale:** The bracketed `[concept]` allows for easy customization, making this a flexible and powerful creative tool.
+
+**23. Ukiyo-e Woodblock Style**
+* **Core Concept:** Reconstruct the scene as a traditional Japanese Ukiyo-e woodblock print.
+* **Optimized Keywords:** `Japanese Ukiyo-e woodblock print`, `style of Hokusai`, `flat color planes`, `bold expressive outlines`, `traditional patterns`, `re-rendered as woodblock`, `NO PHOTO`.
+* **Rationale:** Naming a master artist (`Hokusai`) provides an incredibly strong stylistic target for the AI.
+
+**24. Art Deco Illustration Style**
+* **Core Concept:** Re-imagine the scene as a stylized, luxurious 1920s Art Deco poster.
+* **Optimized Keywords:** `1920s Art Deco poster illustration`, `stylized geometric figures`, `strong vertical lines`, `luxurious metallic gold and black palette`, `Gatsby era`, `re-rendered in Art Deco style`, `NO PHOTO`.
+* **Rationale:** Forces a full re-render of the players as `stylized geometric figures`, preventing the common "overlay a frame" error.
+
+**25. Stained Glass Window Style**
+* **Core Concept:** The entire image is rebuilt as a luminous, Gothic-style stained glass window.
+* **Optimized Keywords:** `Gothic cathedral stained glass window`, `thick black leaded outlines`, `vibrant illuminated translucent glass`, `light shining through`, `rebuilt as stained glass`, `NO PHOTO`.
+* **Rationale:** The prompt emphasizes that the entire image, not just a border, must be `rebuilt as stained glass`.
+
+**26. Blueprint Schematic Style**
+* **Core Concept:** Deconstruct the player and scene into a technical engineering blueprint.
+* **Optimized Keywords:** `technical engineering blueprint`, `cyanotype`, `white lines on blue background`, `wireframe model`, `schematic diagram with annotations`, `deconstructed into a diagram`, `NO PHOTO`.
+* **Rationale:** `Deconstructed into a diagram` is a powerful command that prevents the AI from simply drawing lines over the photo.
+
+**27. Anamorphic Glitch Style**
+Core Concept: A heavy, chaotic, and artistic deconstruction of the image through digital errors.
+
+Optimized Keywords: Deconstruct and corrupt the image with a heavy-handed combination of digital glitch art techniques. Generate dramatic **vertical pixel sorting** to create long, flowing streaks of color. Introduce **datamoshing artifacts** that smear and misplace entire blocks of the image. Apply a strong **RGB channel split** and **chromatic aberration** for a disorienting effect. Overlay with authentic **VHS-style scan lines**. The final image should look like a critically corrupted file. This is NOT a subtle effect.
+
+**28. Voxel Art Style**
+Core Concept: A complete 100% reconstruction of the scene into 3D blocks, with no photographic elements.
+
+Optimized Keywords: Complete 100% voxel reconstruction, build the scene entirely from 3D pixel blocks, style of a Minecraft world, Magicavoxel render, dynamic isometric perspective, Crucially: NO PHOTOGRAPHY, NO 2D FILTER, NO photo elements.
+
+
+
+**29. Retrofuturism (1950s Atom Punk) Style**
+* **Core Concept:** The scene reimagined as an optimistic, 1950s vision of the future.
+* **Optimized Keywords:** `1950s retrofuturism`, `atompunk aesthetic`, `Googie architecture`, `vintage sci-fi illustration`, `raygun gothic`, `the world of tomorrow`, `full environmental transformation`.
+* **Rationale:** Focuses on a full `environmental transformation`, ensuring the entire background is rebuilt in the specified style.
+
+**30. Ink Splatter / Sumi-e Style**
+* **Core Concept:** A minimalist and expressive Japanese ink wash painting of the player.
+* **Optimized Keywords:** `Japanese Sumi-e ink wash painting`, `energetic black ink splatters`, `minimalist`, `calligraphy brush strokes`, `Zen aesthetic`, `on textured rice paper`, `NO PHOTO`.
+* **Rationale:** Specifying the medium (`on textured rice paper`) adds a layer of realism and authenticity to the transformation.
+
+**31. Ornate Engraving Style**
+* **Core Concept:** Re-render the image in the style of a detailed, classical engraving on steel or currency.
+* **Optimized Keywords:** `classical steel plate engraving`, `banknote illustration style`, `intricate crosshatching lines`, `filigree details`, `intaglio print effect`, `monochromatic`, `re-rendered as engraving`, `NO PHOTO`.
+* **Rationale:** `Crosshatching` is the key technical term that defines this style and forces the AI to build the image from lines.
+
+**32. Topographic Contour Map Style**
+* **Core Concept:** Reconstruct the player's 3D form using only flowing 2D contour lines, like a geographic map.
+* **Optimized Keywords:** `reconstruct subject using topographic contour lines`, `data visualization line art`, `elevation map`, `monochromatic`, `subject defined by lines only`, `NO PHOTO`.
+* **Rationale:** A highly direct prompt that commands the AI to use `lines only` to define the subject, preventing an overlay.
+
+**33. Fubo Style**
+* **Core Concept:** A modern, premium sports broadcast graphic defined by a minimalist black, white, and electric green palette.
+* **Optimized Keywords:** `Fubo sports broadcast graphic`, `dark mode aesthetic`, `vibrant electric green accents`, `sharp angular graphics`, `clean player cutout`, `professional UI layout`.
+* **Rationale:** Uses the brand name as the primary anchor and specifies the exact, limited color palette for an authentic look.

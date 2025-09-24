@@ -1,0 +1,295 @@
+V1 Style Guide (with Parameters)
+This is the original style guide, now updated with parameters for customization.
+
+1. Video Game Style
+This style mimics the cover art of modern sports video games like Madden NFL.
+
+Keywords: video game cover art, Madden NFL style, epic action shot, dramatic lighting, cosmic background, nebula, lens flare, glowing particles.
+
+Style Parameters:
+
+background_theme: (string) - Defines the background environment. Ex: "cosmic nebula", "fiery stadium", "cyberpunk city".
+
+2. Gradient Style
+A clean and modern style featuring player cutouts against a simple gradient background.
+
+Keywords: minimalist sports graphic, player cutout, vibrant gradient background, studio lighting, colored rim light, glowing abstract shapes.
+
+Style Parameters:
+
+color_1: (string) - The starting color of the gradient. Ex: "#0053DE" (Giants Blue).
+
+color_2: (string) - The ending color of the gradient. Ex: "#C8102E" (Giants Red).
+
+3. Hi Contrast
+This style uses harsh, dramatic lighting to create a gritty and intense mood.
+
+Keywords: high contrast photography, hard light, dramatic shadows, crushed blacks, bright highlights, saturated colors, gritty, intense.
+
+Style Parameters:
+
+intensity: (enum) - Adjusts the harshness of the contrast. Ex: "standard", "cinematic", "extreme".
+
+4. Comic Book
+This treatment transforms the photo to look like a panel from a graphic novel or comic book.
+
+Keywords: comic book style, pop art, halftone pattern, Ben-Day dots, thick ink outlines, cel shading.
+
+Style Parameters:
+
+era: (enum) - Sets the artistic period of the comic style. Ex: "modern superhero", "golden age", "manga".
+
+5. Spotlight
+Creates a highly dramatic and focused image by isolating the player against a pitch-black background.
+
+Keywords: spotlight effect, theatrical lighting, chiaroscuro, isolated subject, pitch black background, rim lighting.
+
+Style Parameters:
+
+light_direction: (enum) - Controls where the main light source comes from. Ex: "overhead", "side", "front-facing".
+
+6. Players Only / Players Only Graphic
+A clean, graphic design-focused style with player cutouts.
+
+Keywords: player cutout, solid color background, minimalist, sports graphic design, dynamic composition, team logo.
+
+Style Parameters:
+
+background_elements: (enum) - Adds graphic elements for the "Graphic" version. Ex: "none" (Players Only), "team logos and abstract shapes" (Players Only Graphic).
+
+7. Painterly
+This style gives the photograph the appearance of a classic analogue painting.
+
+Keywords: classic oil painting, oil on canvas, painterly style, visible heavy canvas texture, thick impasto brushstrokes, palette knife painting.
+
+Style Parameters:
+
+artist_style: (string) - Mimics the style of a famous painter. Ex: "Van Gogh", "Rembrandt", "Monet".
+
+8. SportsNet Style
+This mimics the on-screen graphics used in professional sports broadcasts.
+
+Keywords: sports broadcast graphic, ESPN on-screen graphic, futuristic UI, stat overlay, professional, clean design.
+
+Style Parameters:
+
+network_brand: (enum) - Changes the branding elements of the UI. Ex: "ESPN", "Fox Sports", "Sky Sports".
+
+9. Black and White
+A classic monochrome treatment with a gritty, photojournalistic feel.
+
+Keywords: black and white photo, monochrome, high-contrast, gritty B&W, dramatic shadows, film grain.
+
+Style Parameters:
+
+grain_intensity: (enum) - Controls the amount of film grain texture. Ex: "low", "medium", "heavy".
+
+10. Fish Eye
+This effect simulates a photo taken with an ultra-wide fisheye lens.
+
+Keywords: fisheye lens effect, spherical distortion, ultra wide-angle, curved perspective, dynamic.
+
+Style Parameters:
+
+distortion_level: (enum) - Sets the intensity of the lens effect. Ex: "standard", "extreme circular".
+
+11. Helmet Treatments
+A graphic design approach where the football helmet is the central element.
+
+Keywords: helmet graphic design, helmet focus, texture overlay, double exposure, grunge effect, splash art.
+
+Style Parameters:
+
+overlay_theme: (string) - The visual theme to apply to the helmet. Ex: "American flag", "galaxy", "team cityscape".
+
+12. Holographic Projection
+Renders the subject as a flickering, semi-translucent hologram.
+
+Keywords: holographic projection, glowing scan lines, translucent, flickering light, cyberpunk, digital grid background.
+
+Style Parameters:
+
+hologram_color: (string) - Sets the primary color of the holographic light. Ex: "glowing blue", "glitching red alert".
+
+13. Liquid Metal
+Transforms the subject into a form made of polished, reflective liquid chrome.
+
+Keywords: liquid chrome, molten metal, reflective surface, fluid dynamics, biomorphic, mercury.
+
+Style Parameters:
+
+metal_type: (enum) - The type of liquid metal. Ex: "chrome", "gold", "molten copper".
+
+14. Layered Papercraft Diorama
+Transforms the scene into a handmade 3D diorama made from cut paper.
+
+Keywords: layered papercraft, paper art diorama, shadow box art, 3D paper illustration, cardstock cutouts, sense of depth, soft drop shadows.
+
+Style Parameters:
+
+paper_style: (enum) - The type of paper used. Ex: "matte cardstock", "colored construction paper", "white paper".
+
+15. Crystalline Growth
+The player is transformed into a solid statue sculpted from massive crystals.
+
+Keywords: solid crystal statue, sculpted from a single geode, massive interlocking crystals, luminescent, internal glow, sharp facets, prismatic light.
+
+Style Parameters:
+
+crystal_type: (string) - The type of mineral or crystal. Ex: "raw quartz", "amethyst geode", "blue agate".
+
+16. Claymation Model
+Applies a photorealistic clay material to the players while maintaining their proportions.
+
+Keywords: photorealistic clay material, clay shader, stop-motion puppet, plasticine texture, matte finish, subtle fingerprint indentations.
+
+Style Parameters:
+
+clay_color_style: (enum) - Defines the color approach. Ex: "full color", "monochromatic terracotta".
+
+17. Woven Tapestry
+Renders the image as a heavy, woven wall tapestry.
+
+Keywords: woven tapestry, jacquard loom, thick thread texture, textile art, medieval style, rich fabric detail.
+
+Style Parameters:
+
+era: (enum) - The historical style of the tapestry. Ex: "medieval", "norse", "modern".
+
+18. Thermal Infrared
+Simulates the view from a thermal imaging camera.
+
+Keywords: thermal imaging, infrared camera view, vibrant heat map, glowing colors, Predator vision.
+
+Style Parameters:
+
+color_scheme: (enum) - The color palette of the heat map. Ex: "classic heat map", "predator vision", "psychedelic".
+
+19. Chrono-Exposure (Light Trails)
+Creates an image that captures movement over time with light streaks.
+
+Keywords: long exposure, light trails, chrono-photography, motion blur, dynamic movement, ghosting effect.
+
+Style Parameters:
+
+trail_color: (string) - The color of the light trails. Ex: "vivid neon", "white light", "team colors".
+
+20. Neon Noir
+A moody, atmospheric style drenched in the light of glowing neon signs on a rainy night.
+
+Keywords: neon noir, cyberpunk aesthetic, rainy city night, glowing neon light, high contrast, Blade Runner style.
+
+Style Parameters:
+
+neon_color_1: (string) - The primary neon color. Ex: "cyberpunk pink".
+
+neon_color_2: (string) - The secondary neon color. Ex: "electric cyan".
+
+21. Risograph Print
+Mimics the aesthetic of a Risograph machine with grainy, misaligned color layers.
+
+Keywords: Risograph print, misaligned color layers, halftone grain, limited color palette, zene aesthetic.
+
+Style Parameters:
+
+color_1: (string) - The first ink color. Ex: "red".
+
+color_2: (string) - The second ink color. Ex: "blue".
+
+22. Double Exposure
+A classic photographic technique where the player's silhouette is blended with another image.
+
+Keywords: double exposure, blended imagery, player silhouette, surreal photography, overlaid with.
+
+Style Parameters:
+
+overlay_subject: (string) - The image to blend with the player. Ex: "New York City skyline", "pine forest", "wolf".
+
+23. Ukiyo-e Woodblock
+Transforms the image into a traditional Japanese Ukiyo-e woodblock print.
+
+Keywords: Ukiyo-e style, Japanese woodblock print, flat color planes, bold outlines, Hokusai waves.
+
+Style Parameters:
+
+artist_style: (string) - Mimics a specific Ukiyo-e master. Ex: "Hokusai", "Hiroshige".
+
+24. Art Deco Illustration
+Re-imagines the subject in the elegant, geometric style of the 1920s Art Deco movement.
+
+Keywords: Art Deco illustration, Gatsby era, geometric patterns, strong lines, luxurious, vintage poster style.
+
+Style Parameters:
+
+material_palette: (string) - The primary materials/colors. Ex: "gold and black", "silver and navy".
+
+25. Stained Glass Window
+Renders the scene as a Gothic stained glass window.
+
+Keywords: stained glass window, bold leaded lines, vibrant translucent color, Gothic art, cathedral style.
+
+Style Parameters:
+
+style: (enum) - The artistic style of the glasswork. Ex: "Gothic cathedral", "Art Nouveau", "modern abstract".
+
+26. Blueprint Schematic
+Converts the subject into a technical architectural or engineering blueprint.
+
+Keywords: architectural blueprint, cyanotype, schematic diagram, wireframe model, technical drawing.
+
+Style Parameters:
+
+background_color: (enum) - The color of the blueprint paper. Ex: "cyanotype blue", "black", "white".
+
+27. Anamorphic Glitch
+A digital deconstruction of the image with intentional errors.
+
+Keywords: glitch art, pixel sorting, datamoshing, RGB split, digital decay, cybernetic error.
+
+Style Parameters:
+
+intensity: (enum) - The level of digital destruction. Ex: "subtle", "heavy", "total corruption".
+
+28. Voxel Art
+
+environment_theme: (string) - The setting for the voxel world. Ex: "classic Minecraft overworld", "fantasy castle", "sci-fi moon base".
+
+Style Parameters:
+
+environment_theme: (string) - The setting for the voxel world. Ex: "classic Minecraft overworld", "fantasy castle", "sci-fi moon base".
+
+29. Retrofuturism (1950s Atom Punk)
+Re-imagines the scene through the optimistic, jet-age lens of 1950s science fiction.
+
+Keywords: 1950s retrofuturism, atompunk, Googie architecture, vintage sci-fi illustration, raygun gothic.
+
+Style Parameters:
+
+era: (enum) - The specific retro-future aesthetic. Ex: "1950s Atom Punk", "1980s synthwave", "Victorian steampunk".
+
+30. Ink Splatter / Sumi-e
+A minimalist but highly expressive style inspired by East Asian ink wash painting.
+
+Keywords: Sumi-e, ink wash painting, energetic ink splatters, calligraphy brush strokes, minimalist black and white.
+
+Style Parameters:
+
+accent_color: (string) - Adds a small splash of color. Ex: "none", "a single red stamp", "gold leaf".
+
+31. Ornate Engraving
+This style gives the image the detailed, classical look of a steel plate engraving.
+
+Keywords: engraving style, etched illustration, banknote art, crosshatching, intaglio print, filigree.
+
+Style Parameters:
+
+medium: (enum) - The material being engraved. Ex: "steel plate", "banknote paper", "woodcut".
+
+32. Topographic Contour Map
+This style transforms the subject into a geographic topographic map.
+
+Keywords: topographic map, elevation contour lines, geographic survey style, abstract line art, terrain map.
+
+Style Parameters:
+
+line_color_style: (enum) - The color palette for the contour lines. Ex: "monochromatic black", "earth tones", "digital blue".

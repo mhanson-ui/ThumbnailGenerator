@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Banana Nano - AI Image Styling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Header -->
+        <header class="text-center mb-12" data-aos="fade-down">
+            <h1 class="text-4xl font-bold text-gray-900 mb-3">Fubo Thumbnail Style Generator</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Transform your images into with our AI-powered styling pipeline</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="mb-16" data-aos="fade-up">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Upload Your Images</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Single Image Upload -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-medium text-gray-700 flex items-center">
+                            <i data-feather="image" class="mr-2"></i> Single Image
+                        </h3>
+                        <div id="singleDropzone" class="dropzone rounded-lg p-8 text-center cursor-pointer flex flex-col items-center justify-center h-64">
+                            <i data-feather="upload" class="w-12 h-12 text-gray-400 mb-4"></i>
+                            <p class="text-gray-500 mb-2">Drag & drop an image here</p>
+                            <p class="text-sm text-gray-400">or click to browse</p>
+                            <input type="file" id="singleFileInput" class="hidden" accept="image/*">
+                        </div>
+                        <div id="singlePreview" class="hidden">
+                            <img id="singlePreviewImage" src="" alt="Preview" class="w-full h-64 object-cover rounded-lg preview-image">
+                            <button id="removeSingle" class="mt-2 text-sm text-red-500 hover:text-red-700 flex items-center">
+                                <i data-feather="trash-2" class="w-4 h-4 mr-1"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Batch Upload -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-medium text-gray-700 flex items-center">
+                            <i data-feather="layers" class="mr-2"></i> Multiple Images
+                        </h3>
+                        <div id="batchDropzone" class="dropzone rounded-lg p-8 text-center cursor-pointer flex flex-col items-center justify-center h-64">
+                            <i data-feather="upload" class="w-12 h-12 text-gray-400 mb-4"></i>
+                            <p class="text-gray-500 mb-2">Drag & drop multiple images here</p>
+                            <p class="text-sm text-gray-400">or click to browse</p>
+                            <input type="file" id="batchFileInput" class="hidden" accept="image/*" multiple>
+                        </div>
+                        <div id="batchPreview" class="hidden grid grid-cols-3 gap-2 max-h-64 overflow-y-auto">
+                            <!-- Preview thumbnails will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Style Selection -->
+        <section class="mb-16" data-aos="fade-up" data-aos-delay="100">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+                <div class="mb-4">
+                    <h2 class="text-2xl font-semibold text-gray-800">Choose Your 3 Preferred Styles</h2>
+                </div>
+                <p class="text-sm text-gray-600 mb-6">Select up to 3 styles to generate. You can also add custom styles below.</p>
+                
+                <!-- Style Slots -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Your Selected Styles</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Style Slot 1 -->
+                        <div class="style-slot border-2 border-dashed border-gray-300 rounded-lg p-4 min-h-[120px] flex flex-col items-center justify-center text-center" data-slot="1">
+                            <div class="slot-content">
+                                <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                <p class="text-sm text-gray-500 mb-3">Add a style</p>
+                                <button class="add-style-btn px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors" data-slot="1">
+                                    Add Style
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Style Slot 2 -->
+                        <div class="style-slot border-2 border-dashed border-gray-300 rounded-lg p-4 min-h-[120px] flex flex-col items-center justify-center text-center" data-slot="2">
+                            <div class="slot-content">
+                                <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                <p class="text-sm text-gray-500 mb-3">Add a style</p>
+                                <button class="add-style-btn px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors" data-slot="2">
+                                    Add Style
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Style Slot 3 -->
+                        <div class="style-slot border-2 border-dashed border-gray-300 rounded-lg p-4 min-h-[120px] flex flex-col items-center justify-center text-center" data-slot="3">
+                            <div class="slot-content">
+                                <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                <p class="text-sm text-gray-500 mb-3">Add a style</p>
+                                <button class="add-style-btn px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors" data-slot="3">
+                                    Add Style
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Available Styles -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Available Styles</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3" id="styleSelectionGrid">
+                        <!-- Dynamic style selection will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <div id="selectedStylesPreview" class="hidden">
+                        <h4 class="text-sm font-medium text-gray-700 mb-3">Selected Styles (3/3):</h4>
+                        <div id="selectedStylesPreviewList" class="flex flex-wrap gap-2">
+                            <!-- Selected styles will appear here -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Custom Style Button -->
+                
+                <!-- Selected Style Display -->
+                <div id="selectedStyle" class="hidden mt-6 p-4 bg-gray-50 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-2">Selected Style:</h3>
+                    <p id="selectedStyleName" class="text-gray-600"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Text Content Section -->
+        <section class="mb-16" data-aos="fade-up" data-aos-delay="200">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Text Content</h2>
+                
+                <!-- Radio Button Selection -->
+                <div class="mb-6">
+                    <div class="flex space-x-6">
+                        <label class="flex items-center">
+                            <input type="radio" name="textType" value="scores" checked class="mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-gray-700 font-medium">Team Scores</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="textType" value="highlight" class="mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-gray-700 font-medium">Highlight Description</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Dynamic Text Input -->
+                <div id="textInputContainer">
+                    <!-- Team Scores Input -->
+                    <div id="scoresInput" class="text-input-section">
+                        <label for="teamScores" class="block text-sm font-medium text-gray-700 mb-2">Team Scores</label>
+                        <input type="text" id="teamScores" name="teamScores" placeholder="Giants 3 - Cowboys 28" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" value="Giants 3 - Cowboys 28">
+                    </div>
+                    
+                    <!-- Highlight Description Input -->
+                    <div id="highlightInput" class="text-input-section hidden">
+                        <label for="highlightDescription" class="block text-sm font-medium text-gray-700 mb-2">Highlight Description</label>
+                        <input type="text" id="highlightDescription" name="highlightDescription" placeholder="New York Giants get smoked again" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" value="New York Giants get smoked again">
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+
+
+        <!-- Generate Buttons -->
+        <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex gap-4 justify-center">
+                <button id="generateBtn" class="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-full shadow-lg hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-105">
+                    <span id="generateText">Generate Styled Images</span>
+                    <div id="generateSpinner" class="hidden ml-2">
+                        <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                    </div>
+                </button>
+                <button id="testAllStylesBtn" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-full shadow-lg hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105">
+                    <span id="testAllText">Test All Styles</span>
+                    <div id="testAllSpinner" class="hidden ml-2">
+                        <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section (Initially Hidden) -->
+        <section id="resultsSection" class="hidden mt-16" data-aos="fade-up">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold text-gray-800">Your Styled Images</h2>
+                    <button id="downloadAllBtn" class="px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors duration-200 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Download All
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="resultsGrid">
+                    <!-- Results will be populated here -->
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <button class="px-6 py-3 bg-gray-100 text-gray-800 font-medium rounded-md hover:bg-gray-200 transition-colors mr-4">
+                        <i data-feather="download" class="w-4 h-4 mr-2 inline"></i> Download All
+                    </button>
+                    <button class="px-6 py-3 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700 transition-colors">
+                        <i data-feather="repeat" class="w-4 h-4 mr-2 inline"></i> Generate Again
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Custom Style Modal -->
+    <div id="customStyleModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Style Selection & Configuration</h2>
+                    <button onclick="closeCustomStyleModal()" class="text-gray-500 hover:text-gray-700">
+                        <i data-feather="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                
+                <!-- Style Selection Grid -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">Select Styles (up to 3)</h3>
+                    <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 max-h-48 overflow-y-auto">
+                        <!-- Art Deco -->
+                        <div class="style-preset bg-gradient-to-br from-yellow-100 to-amber-200" data-style="art-deco" onclick="toggleStylePreset('art-deco')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Art Deco</p>
+                            <p class="text-xs text-center text-gray-500">1920s geometric luxury style</p>
+                        </div>
+                        
+                        <!-- Black and White -->
+                        <div class="style-preset bg-gradient-to-br from-gray-200 to-gray-800" data-style="black-white" onclick="toggleStylePreset('black-white')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Black & White</p>
+                            <p class="text-xs text-center text-gray-500">High-contrast monochrome with grain</p>
+                        </div>
+                        
+                        <!-- Blueprint -->
+                        <div class="style-preset bg-gradient-to-br from-cyan-100 to-blue-200" data-style="blueprint" onclick="toggleStylePreset('blueprint')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Blueprint</p>
+                            <p class="text-xs text-center text-gray-500">Technical architectural drawing</p>
+                        </div>
+                        
+                        <!-- Layered Papercraft Diorama -->
+                        <div class="style-preset bg-gradient-to-br from-amber-100 to-yellow-200" data-style="layered-papercraft" onclick="toggleStylePreset('layered-papercraft')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Layered Papercraft</p>
+                            <p class="text-xs text-center text-gray-500">3D diorama made from cut paper</p>
+                        </div>
+                        
+                        <!-- Claymation -->
+                        <div class="style-preset bg-gradient-to-br from-orange-100 to-yellow-200" data-style="claymation" onclick="toggleStylePreset('claymation')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Claymation</p>
+                            <p class="text-xs text-center text-gray-500">Photorealistic clay with tool marks</p>
+                        </div>
+                        
+                        <!-- Comic Book -->
+                        <div class="style-preset bg-gradient-to-br from-red-100 to-yellow-200" data-style="comic-book" onclick="toggleStylePreset('comic-book')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Comic Book</p>
+                            <p class="text-xs text-center text-gray-500">Ben-Day dots with cel-shaded colors</p>
+                        </div>
+                        
+                        <!-- Crystalline -->
+                        <div class="style-preset bg-gradient-to-br from-purple-100 to-pink-200" data-style="crystalline" onclick="toggleStylePreset('crystalline')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Crystalline</p>
+                            <p class="text-xs text-center text-gray-500">Solid crystal statue with prismatic glow</p>
+                        </div>
+                        
+                        <!-- Double Exposure -->
+                        <div class="style-preset bg-gradient-to-br from-indigo-100 to-purple-200" data-style="double-exposure" onclick="toggleStylePreset('double-exposure')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Double Exposure</p>
+                            <p class="text-xs text-center text-gray-500">Blended silhouette photography</p>
+                        </div>
+                        
+                        <!-- Engraving -->
+                        <div class="style-preset bg-gradient-to-br from-gray-200 to-gray-400" data-style="engraving" onclick="toggleStylePreset('engraving')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Engraving</p>
+                            <p class="text-xs text-center text-gray-500">Classical steel plate etching</p>
+                        </div>
+                        
+                        <!-- Fish Eye -->
+                        <div class="style-preset bg-gradient-to-br from-teal-100 to-blue-200" data-style="fish-eye" onclick="toggleStylePreset('fish-eye')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Fish Eye</p>
+                            <p class="text-xs text-center text-gray-500">Ultra-wide spherical distortion</p>
+                        </div>
+                        
+                        <!-- Glitch -->
+                        <div class="style-preset bg-gradient-to-br from-pink-100 to-red-200" data-style="glitch" onclick="toggleStylePreset('glitch')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Glitch</p>
+                            <p class="text-xs text-center text-gray-500">Digital error and pixel sorting</p>
+                        </div>
+                        
+                        <!-- Gradient -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-pink-200" data-style="gradient" onclick="toggleStylePreset('gradient')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Gradient</p>
+                            <p class="text-xs text-center text-gray-500">Minimalist with colored rim lighting</p>
+                        </div>
+                        
+                        <!-- Hi Contrast -->
+                        <div class="style-preset bg-gradient-to-br from-gray-800 to-gray-200" data-style="hi-contrast" onclick="toggleStylePreset('hi-contrast')">
+                            <p class="text-sm text-center text-white font-medium mb-1">Hi Contrast</p>
+                            <p class="text-xs text-center text-gray-300">Dramatic shadows with saturated colors</p>
+                        </div>
+                        
+                        <!-- Holographic -->
+                        <div class="style-preset bg-gradient-to-br from-cyan-100 to-blue-200" data-style="holographic" onclick="toggleStylePreset('holographic')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Holographic</p>
+                            <p class="text-xs text-center text-gray-500">Flickering translucent projection</p>
+                        </div>
+                        
+                        <!-- Ink Splatter -->
+                        <div class="style-preset bg-gradient-to-br from-gray-100 to-gray-300" data-style="ink-splatter" onclick="toggleStylePreset('ink-splatter')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Ink Splatter</p>
+                            <p class="text-xs text-center text-gray-500">East Asian ink wash painting</p>
+                        </div>
+                        
+                        <!-- Light Trails -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-purple-200" data-style="light-trails" onclick="toggleStylePreset('light-trails')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Light Trails</p>
+                            <p class="text-xs text-center text-gray-500">Long exposure motion blur</p>
+                        </div>
+                        
+                        <!-- Liquid Metal -->
+                        <div class="style-preset bg-gradient-to-br from-gray-200 to-gray-400" data-style="liquid-metal" onclick="toggleStylePreset('liquid-metal')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Liquid Metal</p>
+                            <p class="text-xs text-center text-gray-500">Polished reflective chrome surface</p>
+                        </div>
+                        
+                        <!-- Neon Noir -->
+                        <div class="style-preset bg-gradient-to-br from-pink-100 to-purple-200" data-style="neon-noir" onclick="toggleStylePreset('neon-noir')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Neon Noir</p>
+                            <p class="text-xs text-center text-gray-500">Cyberpunk rainy night aesthetic</p>
+                        </div>
+                        
+                        <!-- Painterly -->
+                        <div class="style-preset bg-gradient-to-br from-orange-100 to-pink-200" data-style="painterly" onclick="toggleStylePreset('painterly')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Painterly</p>
+                            <p class="text-xs text-center text-gray-500">Classic oil painting with impasto texture</p>
+                        </div>
+                        
+                        <!-- Players Only -->
+                        <div class="style-preset bg-gradient-to-br from-green-100 to-blue-200" data-style="players-only" onclick="toggleStylePreset('players-only')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Players Only</p>
+                            <p class="text-xs text-center text-gray-500">Clean cutouts on solid background</p>
+                        </div>
+                        
+                        <!-- Players Graphic -->
+                        <div class="style-preset bg-gradient-to-br from-indigo-100 to-purple-200" data-style="players-graphic" onclick="toggleStylePreset('players-graphic')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Players Graphic</p>
+                            <p class="text-xs text-center text-gray-500">Dynamic poster with logos & typography</p>
+                        </div>
+                        
+                        <!-- Retrofuturism -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-cyan-200" data-style="retrofuturism" onclick="toggleStylePreset('retrofuturism')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Retrofuturism</p>
+                            <p class="text-xs text-center text-gray-500">1950s atomic age sci-fi</p>
+                        </div>
+                        
+                        <!-- Risograph -->
+                        <div class="style-preset bg-gradient-to-br from-green-100 to-yellow-200" data-style="risograph" onclick="toggleStylePreset('risograph')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Risograph</p>
+                            <p class="text-xs text-center text-gray-500">Grainy misaligned print layers</p>
+                        </div>
+                        
+                        <!-- Spotlight -->
+                        <div class="style-preset bg-gradient-to-br from-gray-900 to-gray-100" data-style="spotlight" onclick="toggleStylePreset('spotlight')">
+                            <p class="text-sm text-center text-white font-medium mb-1">Spotlight</p>
+                            <p class="text-xs text-center text-gray-300">Theatrical lighting on dark background</p>
+                        </div>
+                        
+                        <!-- SportsNet -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-cyan-200" data-style="sportsnet" onclick="toggleStylePreset('sportsnet')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">SportsNet</p>
+                            <p class="text-xs text-center text-gray-500">ESPN-style broadcast graphics</p>
+                        </div>
+                        
+                        <!-- Stained Glass -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-purple-200" data-style="stained-glass" onclick="toggleStylePreset('stained-glass')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Stained Glass</p>
+                            <p class="text-xs text-center text-gray-500">Gothic cathedral window effect</p>
+                        </div>
+                        
+                        <!-- Tapestry -->
+                        <div class="style-preset bg-gradient-to-br from-amber-100 to-yellow-200" data-style="tapestry" onclick="toggleStylePreset('tapestry')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Tapestry</p>
+                            <p class="text-xs text-center text-gray-500">Woven wall hanging texture</p>
+                        </div>
+                        
+                        <!-- Thermal -->
+                        <div class="style-preset bg-gradient-to-br from-red-100 to-purple-200" data-style="thermal" onclick="toggleStylePreset('thermal')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Thermal</p>
+                            <p class="text-xs text-center text-gray-500">Infrared heat map visualization</p>
+                        </div>
+                        
+                        <!-- Topographic -->
+                        <div class="style-preset bg-gradient-to-br from-green-100 to-blue-200" data-style="topographic" onclick="toggleStylePreset('topographic')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Topographic</p>
+                            <p class="text-xs text-center text-gray-500">Geographic contour line map</p>
+                        </div>
+                        
+                        <!-- Ukiyo-e -->
+                        <div class="style-preset bg-gradient-to-br from-red-100 to-orange-200" data-style="ukiyo-e" onclick="toggleStylePreset('ukiyo-e')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Ukiyo-e</p>
+                            <p class="text-xs text-center text-gray-500">Japanese woodblock print style</p>
+                        </div>
+                        
+                        <!-- Video Game -->
+                        <div class="style-preset bg-gradient-to-br from-purple-100 to-indigo-200" data-style="video-game" onclick="toggleStylePreset('video-game')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Video Game</p>
+                            <p class="text-xs text-center text-gray-500">Epic action shot with cosmic nebula background</p>
+                        </div>
+                        
+                        <!-- Voxel -->
+                        <div class="style-preset bg-gradient-to-br from-green-100 to-emerald-200" data-style="voxel" onclick="toggleStylePreset('voxel')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Voxel</p>
+                            <p class="text-xs text-center text-gray-500">Complete voxel reconstruction</p>
+                        </div>
+                        
+                        <!-- Liquid Metal Style -->
+                        <div class="style-preset bg-gradient-to-br from-gray-200 to-gray-400" data-style="liquid-metal" onclick="toggleStylePreset('liquid-metal')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Liquid Metal</p>
+                            <p class="text-xs text-center text-gray-500">Polished reflective chrome surface</p>
+                        </div>
+                        
+                        
+                        <!-- Crystalline Style -->
+                        <div class="style-preset bg-gradient-to-br from-purple-100 to-pink-200" data-style="crystalline" onclick="toggleStylePreset('crystalline')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Crystalline</p>
+                            <p class="text-xs text-center text-gray-500">Solid crystal statue with prismatic glow</p>
+                        </div>
+                        
+                        <!-- Claymation Style -->
+                        <div class="style-preset bg-gradient-to-br from-orange-100 to-yellow-200" data-style="claymation" onclick="toggleStylePreset('claymation')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Claymation</p>
+                            <p class="text-xs text-center text-gray-500">Photorealistic clay with tool marks</p>
+                        </div>
+                        
+                        <!-- Tapestry Style -->
+                        <div class="style-preset bg-gradient-to-br from-amber-100 to-yellow-200" data-style="tapestry" onclick="toggleStylePreset('tapestry')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Tapestry</p>
+                            <p class="text-xs text-center text-gray-500">Woven wall hanging texture</p>
+                        </div>
+                        
+                        <!-- Thermal Style -->
+                        <div class="style-preset bg-gradient-to-br from-red-100 to-purple-200" data-style="thermal" onclick="toggleStylePreset('thermal')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Thermal</p>
+                            <p class="text-xs text-center text-gray-500">Infrared heat map visualization</p>
+                        </div>
+                        
+                        <!-- Light Trails Style -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-purple-200" data-style="light-trails" onclick="toggleStylePreset('light-trails')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Light Trails</p>
+                            <p class="text-xs text-center text-gray-500">Long exposure motion blur</p>
+                        </div>
+                        
+                        <!-- Neon Noir Style -->
+                        <div class="style-preset bg-gradient-to-br from-pink-100 to-purple-200" data-style="neon-noir" onclick="toggleStylePreset('neon-noir')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Neon Noir</p>
+                            <p class="text-xs text-center text-gray-500">Cyberpunk rainy night aesthetic</p>
+                        </div>
+                        
+                        <!-- Risograph Style -->
+                        <div class="style-preset bg-gradient-to-br from-green-100 to-yellow-200" data-style="risograph" onclick="toggleStylePreset('risograph')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Risograph</p>
+                            <p class="text-xs text-center text-gray-500">Grainy misaligned print layers</p>
+                        </div>
+                        
+                        <!-- Double Exposure Style -->
+                        <div class="style-preset bg-gradient-to-br from-indigo-100 to-purple-200" data-style="double-exposure" onclick="toggleStylePreset('double-exposure')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Double Exposure</p>
+                            <p class="text-xs text-center text-gray-500">Blended silhouette photography</p>
+                        </div>
+                        
+                        <!-- Ukiyo-e Style -->
+                        <div class="style-preset bg-gradient-to-br from-red-100 to-orange-200" data-style="ukiyo-e" onclick="toggleStylePreset('ukiyo-e')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Ukiyo-e</p>
+                            <p class="text-xs text-center text-gray-500">Japanese woodblock print style</p>
+                        </div>
+                        
+                        <!-- Art Deco Style -->
+                        <div class="style-preset bg-gradient-to-br from-yellow-100 to-amber-200" data-style="art-deco" onclick="toggleStylePreset('art-deco')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Art Deco</p>
+                            <p class="text-xs text-center text-gray-500">1920s geometric luxury style</p>
+                        </div>
+                        
+                        <!-- Stained Glass Style -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-purple-200" data-style="stained-glass" onclick="toggleStylePreset('stained-glass')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Stained Glass</p>
+                            <p class="text-xs text-center text-gray-500">Gothic cathedral window effect</p>
+                        </div>
+                        
+                        <!-- Blueprint Style -->
+                        <div class="style-preset bg-gradient-to-br from-cyan-100 to-blue-200" data-style="blueprint" onclick="toggleStylePreset('blueprint')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Blueprint</p>
+                            <p class="text-xs text-center text-gray-500">Technical architectural drawing</p>
+                        </div>
+                        
+                        <!-- Glitch Style -->
+                        <div class="style-preset bg-gradient-to-br from-pink-100 to-red-200" data-style="glitch" onclick="toggleStylePreset('glitch')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Glitch</p>
+                            <p class="text-xs text-center text-gray-500">Digital error and pixel sorting</p>
+                        </div>
+                        
+                        <!-- Voxel Style -->
+                        <div class="style-preset bg-gradient-to-br from-green-100 to-emerald-200" data-style="voxel" onclick="toggleStylePreset('voxel')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Voxel</p>
+                            <p class="text-xs text-center text-gray-500">Complete voxel reconstruction</p>
+                        </div>
+                        
+                        <!-- Retrofuturism Style -->
+                        <div class="style-preset bg-gradient-to-br from-blue-100 to-cyan-200" data-style="retrofuturism" onclick="toggleStylePreset('retrofuturism')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Retrofuturism</p>
+                            <p class="text-xs text-center text-gray-500">1950s atomic age sci-fi</p>
+                        </div>
+                        
+                        <!-- Ink Splatter Style -->
+                        <div class="style-preset bg-gradient-to-br from-gray-100 to-gray-300" data-style="ink-splatter" onclick="toggleStylePreset('ink-splatter')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Ink Splatter</p>
+                            <p class="text-xs text-center text-gray-500">East Asian ink wash painting</p>
+                        </div>
+                        
+                        <!-- Engraving Style -->
+                        <div class="style-preset bg-gradient-to-br from-gray-200 to-gray-400" data-style="engraving" onclick="toggleStylePreset('engraving')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Engraving</p>
+                            <p class="text-xs text-center text-gray-500">Classical steel plate etching</p>
+                        </div>
+                        
+                        <!-- Topographic Style -->
+                        <div class="style-preset bg-gradient-to-br from-green-100 to-blue-200" data-style="topographic" onclick="toggleStylePreset('topographic')">
+                            <p class="text-sm text-center text-gray-700 font-medium mb-1">Topographic</p>
+                            <p class="text-xs text-center text-gray-500">Geographic contour line map</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                
+                <!-- Selected Styles & Configuration -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Selected Styles & Weights -->
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Selected Styles & Weights</h3>
+                        <div id="selectedStylesList" class="space-y-3">
+                            <!-- Dynamic content will be added here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Style-Specific Parameters -->
+                    <div class="bg-gray-50 rounded-lg p-4" id="styleSpecificParamsContainer">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Style-Specific Parameters</h3>
+                        <div id="styleSpecificParams" class="space-y-4">
+                            <!-- Dynamic style-specific controls will be added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- General Adjustments -->
+                <div class="mt-6 bg-gray-50 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">General Adjustments</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Color Vibrancy</label>
+                            <input type="range" id="colorVibrancy" min="0" max="100" value="50" class="w-full">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>Muted</span>
+                                <span>Vibrant</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Lighting Intensity</label>
+                            <input type="range" id="lightingIntensity" min="0" max="100" value="50" class="w-full">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>Subtle</span>
+                                <span>Dramatic</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contrast Level</label>
+                            <input type="range" id="contrastLevel" min="0" max="100" value="50" class="w-full">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>Soft</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Overall Mood</label>
+                            <select id="overallMood" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="neutral">Neutral</option>
+                                <option value="energetic">Energetic</option>
+                                <option value="dramatic">Dramatic</option>
+                                <option value="calm">Calm</option>
+                                <option value="mysterious">Mysterious</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="mt-6 flex justify-end space-x-4">
+                    <button onclick="closeCustomStyleModal()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="applyCustomStyle()" class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium">
+                        Apply Custom Style
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=6&t=1737734400"></script>
+</body>
+</html>

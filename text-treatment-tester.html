@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Treatment Tester - Generative Thumbnails</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">Text Treatment Tester</h1>
+                <p class="text-lg text-gray-600">Test different text treatments before deploying to partners</p>
+            </div>
+
+            <!-- Test Configuration -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Test Configuration</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Sample Text Content -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Sample Content</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Event Name</label>
+                                <input type="text" id="testEventName" value="Super Bowl LVIII" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="text" id="testEventDate" value="February 11, 2024" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                                <input type="text" id="testEventLocation" value="Allegiant Stadium, Las Vegas" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Score</label>
+                                <input type="text" id="testEventScore" value="25-22" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Treatment Options -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Text Treatment</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Text Style</label>
+                                <select id="testTextStyle" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="bold">Bold & Impactful</option>
+                                    <option value="elegant">Elegant & Refined</option>
+                                    <option value="modern">Modern & Clean</option>
+                                    <option value="vintage">Vintage & Classic</option>
+                                    <option value="futuristic">Futuristic & Tech</option>
+                                    <option value="handwritten">Handwritten & Personal</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Text Treatment</label>
+                                <select id="testTextTreatment" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="professional">Professional</option>
+                                    <option value="dramatic">Dramatic</option>
+                                    <option value="minimalist">Minimalist</option>
+                                    <option value="ornate">Ornate</option>
+                                    <option value="grunge">Grunge</option>
+                                    <option value="neon">Neon Glow</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Text Position</label>
+                                <select id="testTextPosition" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="bottom">Bottom</option>
+                                    <option value="top">Top</option>
+                                    <option value="center">Center</option>
+                                    <option value="overlay">Overlay on Image</option>
+                                    <option value="side">Side Panel</option>
+                                    <option value="corner">Corner</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Buttons -->
+                <div class="mt-6 flex space-x-4">
+                    <button onclick="testTextTreatment()" class="px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors">
+                        Test Text Treatment
+                    </button>
+                    <button onclick="generateTestImage()" class="px-6 py-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors">
+                        Generate Test Image
+                    </button>
+                    <button onclick="exportSettings()" class="px-6 py-3 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors">
+                        Export Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Test Results -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Test Results</h2>
+                
+                <!-- Text Preview -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Text Preview</h3>
+                    <div id="textPreview" class="bg-gray-100 p-6 rounded-lg min-h-32 flex items-center justify-center">
+                        <p class="text-gray-500">Click "Test Text Treatment" to see preview</p>
+                    </div>
+                </div>
+
+                <!-- Generated Prompt -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Generated Prompt</h3>
+                    <div id="generatedPrompt" class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-500">Generated prompt will appear here</p>
+                    </div>
+                </div>
+
+                <!-- Test Image Results -->
+                <div id="testImageResults" class="hidden">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Generated Test Image</h3>
+                    <div id="testImageContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Test images will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize AOS
+        AOS.init();
+
+        // Initialize Feather Icons
+        feather.replace();
+
+        function testTextTreatment() {
+            const eventName = document.getElementById('testEventName').value;
+            const eventDate = document.getElementById('testEventDate').value;
+            const eventLocation = document.getElementById('testEventLocation').value;
+            const eventScore = document.getElementById('testEventScore').value;
+            const textStyle = document.getElementById('testTextStyle').value;
+            const textTreatment = document.getElementById('testTextTreatment').value;
+            const textPosition = document.getElementById('testTextPosition').value;
+
+            // Create text preview
+            const textPreview = document.getElementById('textPreview');
+            textPreview.innerHTML = `
+                <div class="text-center space-y-2">
+                    <h1 class="text-3xl font-bold text-gray-800">${eventName}</h1>
+                    <p class="text-lg text-gray-600">${eventDate}</p>
+                    <p class="text-base text-gray-500">${eventLocation}</p>
+                    <p class="text-2xl font-bold text-indigo-600">${eventScore}</p>
+                </div>
+            `;
+
+            // Generate prompt
+            const prompt = generateTextPrompt({
+                eventName,
+                eventDate,
+                eventLocation,
+                eventScore,
+                textStyle,
+                textTreatment,
+                textPosition
+            });
+
+            document.getElementById('generatedPrompt').innerHTML = `
+                <pre class="text-sm text-gray-700 whitespace-pre-wrap">${prompt}</pre>
+            `;
+        }
+
+        function generateTextPrompt(metadata) {
+            const textElements = [];
+            
+            if (metadata.eventName) {
+                textElements.push(`Primary headline: '${metadata.eventName}' - make this bold, prominent, and eye-catching`);
+            }
+            if (metadata.eventDate) {
+                textElements.push(`Date text: '${metadata.eventDate}' - display as secondary information`);
+            }
+            if (metadata.eventLocation) {
+                textElements.push(`Location: '${metadata.eventLocation}' - show as supporting text`);
+            }
+            if (metadata.eventScore) {
+                textElements.push(`Score: '${metadata.eventScore}' - make this prominent and dramatic`);
+            }
+
+            const textInstructions = textElements.join(" | ");
+            
+            return `TEXT TREATMENT REQUIREMENTS:
+- ${textInstructions}
+- Text style: ${metadata.textStyle}
+- Text treatment: ${metadata.textTreatment}
+- Text position: ${metadata.textPosition}
+- Ensure all text is highly readable and properly integrated into the design
+- Use appropriate typography that matches the overall style
+- Make sure text doesn't interfere with the main visual elements
+- Apply proper contrast and shadows for text visibility`;
+        }
+
+        async function generateTestImage() {
+            const testImageResults = document.getElementById('testImageResults');
+            const testImageContainer = document.getElementById('testImageContainer');
+            
+            testImageResults.classList.remove('hidden');
+            testImageContainer.innerHTML = '<div class="col-span-full text-center py-8"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div><p class="mt-4 text-gray-600">Generating test image...</p></div>';
+
+            try {
+                // Create a simple test image (1x1 pixel)
+                const canvas = document.createElement('canvas');
+                canvas.width = 100;
+                canvas.height = 100;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#4F46E5';
+                ctx.fillRect(0, 0, 100, 100);
+                ctx.fillStyle = 'white';
+                ctx.font = '16px Arial';
+                ctx.fillText('TEST', 25, 50);
+
+                const testImageFile = new File([canvas.toBlob()], 'test.png', { type: 'image/png' });
+
+                const metadata = {
+                    eventName: document.getElementById('testEventName').value,
+                    eventDate: document.getElementById('testEventDate').value,
+                    eventLocation: document.getElementById('testEventLocation').value,
+                    eventScore: document.getElementById('testEventScore').value,
+                    textStyle: document.getElementById('testTextStyle').value,
+                    textTreatment: document.getElementById('testTextTreatment').value,
+                    textPosition: document.getElementById('testTextPosition').value
+                };
+
+                const formData = new FormData();
+                formData.append('image', testImageFile);
+                formData.append('style', 'magazine');
+                formData.append('metadata', JSON.stringify(metadata));
+
+                const response = await fetch('http://localhost:5001/generate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to generate image');
+                }
+
+                const result = await response.json();
+                
+                if (result.generated_images && result.generated_images.length > 0) {
+                    testImageContainer.innerHTML = result.generated_images.map(img => `
+                        <div class="bg-gray-100 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">${img.name}</h4>
+                            <img src="${img.data}" alt="Generated image" class="w-full rounded-lg">
+                        </div>
+                    `).join('');
+                } else {
+                    testImageContainer.innerHTML = '<div class="col-span-full text-center py-8 text-red-600">No images generated</div>';
+                }
+            } catch (error) {
+                console.error('Error generating test image:', error);
+                testImageContainer.innerHTML = '<div class="col-span-full text-center py-8 text-red-600">Error generating test image: ' + error.message + '</div>';
+            }
+        }
+
+        function exportSettings() {
+            const settings = {
+                eventName: document.getElementById('testEventName').value,
+                eventDate: document.getElementById('testEventDate').value,
+                eventLocation: document.getElementById('testEventLocation').value,
+                eventScore: document.getElementById('testEventScore').value,
+                textStyle: document.getElementById('testTextStyle').value,
+                textTreatment: document.getElementById('testTextTreatment').value,
+                textPosition: document.getElementById('textPosition').value
+            };
+
+            const dataStr = JSON.stringify(settings, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'text-treatment-settings.json';
+            link.click();
+            
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize with default values
+        testTextTreatment();
+    </script>
+</body>
+</html>

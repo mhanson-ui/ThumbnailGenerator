@@ -1,0 +1,169 @@
+.dropzone {
+    border: 2px dashed #ccc;
+    transition: all 0.3s ease;
+}
+.dropzone.active {
+    border-color: #4f46e5;
+    background-color: #f0f7ff;
+}
+.style-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.preview-image {
+    transition: all 0.3s ease;
+}
+.preview-image:hover {
+    transform: scale(1.03);
+}
+
+/* 2:3 Aspect Ratio Results Grid */
+.result-image {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.result-card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Hover Pan Effect */
+.hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.result-card:hover .hover-overlay {
+    opacity: 1;
+}
+
+.hover-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    cursor: grab;
+    transition: transform 0.1s ease-out;
+}
+
+.hover-image:active {
+    cursor: grabbing;
+}
+
+/* Pan functionality */
+.hover-image.panning {
+    transition: none;
+}
+.style-preset {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 12px 8px;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.style-preset:hover {
+    transform: translateY(-2px);
+    border-color: #8b5cf6;
+    background-color: #f8fafc;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.style-preset.selected {
+    border-color: #8b5cf6;
+    background-color: #f3f4f6;
+}
+
+/* Range input styling */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+/* Style Slots */
+.style-slot {
+    transition: all 0.3s ease;
+}
+
+.style-slot:hover {
+    border-color: #3b82f6;
+    background-color: #f8fafc;
+}
+
+.style-slot.occupied {
+    border-color: #10b981;
+    background-color: #f0fdf4;
+    border-style: solid;
+}
+
+.style-slot.occupied:hover {
+    border-color: #059669;
+    background-color: #dcfce7;
+}
+
+/* Add Style Button */
+.add-style-btn {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.add-style-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.add-style-btn:active {
+    transform: translateY(0);
+}
+
+

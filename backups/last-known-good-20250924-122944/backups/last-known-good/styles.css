@@ -1,0 +1,65 @@
+.dropzone {
+    border: 2px dashed #ccc;
+    transition: all 0.3s ease;
+}
+.dropzone.active {
+    border-color: #4f46e5;
+    background-color: #f0f7ff;
+}
+.style-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.preview-image {
+    transition: all 0.3s ease;
+}
+.preview-image:hover {
+    transform: scale(1.03);
+}
+.style-preset {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 8px;
+}
+.style-preset:hover {
+    transform: translateY(-2px);
+    border-color: #8b5cf6;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.style-preset.selected {
+    border-color: #8b5cf6;
+    background-color: #f3f4f6;
+}
+
+/* Range input styling */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+
