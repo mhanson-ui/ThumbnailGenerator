@@ -1,189 +1,181 @@
-# Fubo Thumbnail Style Generator v1.0
+# Fubo Thumbnail Style Generator v2.0
 
-Transform your sports images into professional-grade visuals with our AI-powered styling pipeline. This application uses Google's Gemini 2.5 Flash Image API to apply 30+ unique artistic styles to sports images while preserving subject matter and maintaining 2:3 portrait aspect ratio.
+A modern AI-powered image styling pipeline for creating professional sports thumbnails with 27+ unique styles.
 
-## 🚀 Features
+## 🚀 Quick Start
 
-### Core Functionality
-- **30+ AI-Powered Styles**: From comic book to thermal imaging, video game to liquid metal
-- **Subject Preservation**: Helmet inputs stay helmets, player inputs stay players
-- **2:3 Portrait Optimization**: Perfect for mobile viewing and social media
-- **Multi-Image Batch Processing**: Process multiple images with all styles
-- **Reference Image Integration**: Consistent style application using reference images
+### Prerequisites
+- Python 3.7 or higher
+- pip3 (Python package manager)
+- Gemini API key (free from Google)
 
-### Text Integration
-- **Simplified Metadata**: Choose between team scores or highlight descriptions
-- **Exact Text Preservation**: AI maintains spelling, punctuation, and formatting
-- **Portrait-Optimized Layout**: Text positioning optimized for 2:3 aspect ratio
+### Installation & Setup
 
-### Style Categories
-- **Graphic Styles**: Comic book, video game, blueprint, glitch
-- **Artistic Styles**: Painterly, claymation, crystalline, stained glass
-- **Technical Styles**: Thermal, voxel, holographic, liquid metal
-- **Sports-Specific**: Fubo brand style, sportsnet, players-only
-- **Creative Effects**: Neon noir, light trails, double exposure, risograph
+1. **Download the project** (if not already done)
+2. **Run the setup script:**
+   ```bash
+   ./setup.sh
+   ```
+   
+   This script will:
+   - Check for Python 3 and pip3
+   - Install all required packages
+   - Create a `.env` file template
+   - Guide you through API key setup
+   - Start the server automatically
 
-## 🛠️ Technical Stack
+3. **Get your Gemini API key:**
+   - Visit: https://makersuite.google.com/app/apikey
+   - Create a new API key (free)
+   - Edit the `.env` file and replace `your_api_key_here` with your actual key
 
-### Backend
-- **Flask**: Python web framework
-- **Gemini 2.5 Flash Image API**: Google's latest image generation model
-- **Pillow**: Image processing and manipulation
-- **Flask-CORS**: Cross-origin request handling
-
-### Frontend
-- **HTML5/CSS3**: Modern web standards
-- **TailwindCSS**: Utility-first CSS framework
-- **AOS (Animate On Scroll)**: Smooth animations
-- **Feather Icons**: Clean iconography
-- **JSZip**: Client-side ZIP file creation
-
-### AI Integration
-- **GenerativeStylesV3**: Single source of truth for style descriptions
-- **Reference Image System**: Visual consistency through reference images
-- **Subject Preservation**: Aggressive instructions to maintain input subject matter
-- **Style-Specific Parameters**: Granular control over style application
+4. **Access the application:**
+   - The setup script will automatically start the server
+   - Open your browser to: http://localhost:5001
+   - Or open `index_v2.html` directly in your browser
 
 ## 📁 Project Structure
 
 ```
 GenerativeThumbnails/
+├── setup.sh                 # One-click setup script
+├── index_v2.html            # Main application interface
+├── app_v2.js               # Frontend JavaScript
+├── styles_v2.css           # Styling
 ├── backend/
-│   ├── app.py                 # Flask backend application
-│   ├── requirements.txt       # Python dependencies
-│   └── style_references/      # Reference images for each style
-├── index.html                 # Main frontend application
-├── app.js                     # Frontend JavaScript logic
-├── styles.css                 # Custom CSS styles
-├── GenerativeStylesV3         # Master style descriptions
-├── archive/                   # Archived old metadata files
-└── backups/                   # Backup versions
+│   ├── app.py              # Flask server
+│   └── .env                # API key configuration
+├── image_gen_inputs/       # Team folder structure (200+ teams)
+├── team_colors.csv         # Team color database
+└── style_references/       # Reference images for each style
 ```
 
-## 🚀 Quick Start
+## 🎯 Features
 
-### Prerequisites
-- Python 3.8+
-- Google Gemini API key
-- Modern web browser
+### ✅ Working Features
+- **Modern Dashboard Interface** - Clean, intuitive design
+- **27+ AI Styles** - Video game, comic book, painterly, and more
+- **Real-time Thumbnails** - See results as they're generated
+- **Test All Styles** - Generate all styles at once with progress tracking
+- **Individual Downloads** - Download any generated image
+- **Full-size Preview** - Click thumbnails to see full-size images
+- **Team Color Database** - 200+ teams with official colors
+- **2:3 Aspect Ratio** - Optimized for mobile and social media
 
-### Installation
+### ⏳ Coming Soon
+- **Bulk Upload** - Upload entire team folders (currently disabled)
 
-1. **Clone the repository**
+## 🎨 Available Styles
+
+1. **Video Game** - Retro gaming aesthetic
+2. **Gradient** - Smooth color transitions
+3. **Hi-Contrast** - Bold, dramatic contrast
+4. **Comic Book** - Graphic novel style
+5. **Spotlight** - Dramatic lighting effects
+6. **Players Only** - Focus on athletes
+7. **Painterly** - Artistic brush strokes
+8. **Sportsnet** - Professional sports broadcast
+9. **Black & White** - Classic monochrome
+10. **Holographic** - Futuristic shimmer
+11. **Layered Papercraft** - 3D paper art
+12. **Neon Noir** - Cyberpunk aesthetic
+13. **Risograph** - Vintage print style
+14. **Ukiyo-e** - Japanese woodblock
+15. **Blueprint** - Technical drawing
+16. **Glitch** - Digital distortion
+17. **Voxel** - 3D pixel art
+18. **Retrofuturism** - 80s sci-fi
+19. **Ink Splatter** - Dynamic paint effects
+20. **Engraving** - Classic etched look
+21. **Fubo** - Brand-specific styling
+22. **Claymation** - Stop-motion animation
+23. **Crystalline** - Geometric crystal
+24. **Liquid Metal** - Metallic fluid
+25. **Light Trails** - Motion blur effects
+26. **Topographic** - Map-like contours
+
+## 🏈 Team Support
+
+The system includes support for 200+ teams across major sports leagues:
+
+- **NFL** (32 teams) - Arizona Cardinals, Atlanta Falcons, etc.
+- **NBA** (30 teams) - Atlanta Hawks, Boston Celtics, etc.
+- **MLB** (30 teams) - Arizona Diamondbacks, Atlanta Braves, etc.
+- **NHL** (32 teams) - Anaheim Ducks, Arizona Coyotes, etc.
+- **MLS** (28 teams) - Atlanta United FC, Austin FC, etc.
+- **Premier League** (10 teams) - Arsenal, Chelsea, etc.
+- **La Liga** (5 teams) - Real Madrid, Barcelona, etc.
+- **Tennis** (4 tournaments) - Wimbledon, US Open, etc.
+- **F1** (4 teams) - Ferrari, Mercedes, etc.
+- **Rugby** (8 teams) - All Blacks, Springboks, etc.
+- **FIBA** (8 teams) - USA, Spain, etc.
+
+## 🛠️ Manual Setup (Alternative)
+
+If the setup script doesn't work, you can set up manually:
+
+1. **Install Python packages:**
    ```bash
-   git clone <repository-url>
-   cd GenerativeThumbnails
+   pip3 install flask flask-cors python-dotenv google-generativeai pillow
    ```
 
-2. **Set up the backend**
+2. **Create .env file:**
    ```bash
-   cd backend
-   pip install -r requirements.txt
-   ```
-
-3. **Configure environment variables**
-   ```bash
-   # Create .env file in backend directory
    echo "GEMINI_API_KEY=your_api_key_here" > .env
    ```
 
-4. **Start the backend server**
+3. **Start the server:**
    ```bash
-   python app.py
+   cd backend
+   python3 app.py
    ```
 
-5. **Open the frontend**
-   - Open `index.html` in your web browser
-   - Or serve via HTTP server: `python -m http.server 8080`
+4. **Open the application:**
+   - Open `index_v2.html` in your browser
+   - Or go to http://localhost:5001
 
-## 🎨 Usage
-
-### Basic Workflow
-1. **Upload Images**: Single image or batch upload
-2. **Select Text Content**: Choose team scores or highlight description
-3. **Choose Styles**: Select from 30+ available styles
-4. **Generate**: AI processes images with selected styles
-5. **Download**: Individual images or ZIP file with all results
-
-### Style Selection
-- **Preset Styles**: Quick selection of popular styles
-- **Custom Styles**: Mix and match with weighting controls
-- **Test All Styles**: Generate all styles for comparison
-- **Style-Specific Parameters**: Fine-tune individual style characteristics
-
-### Text Integration
-- **Team Scores**: Format like "Giants 3 - Cowboys 28"
-- **Highlight Descriptions**: Descriptive text like "New York Giants get smoked again"
-- **Exact Preservation**: AI maintains your exact text formatting
-
-## 🔧 Configuration
-
-### Style Customization
-Edit `GenerativeStylesV3` to modify style descriptions and parameters.
-
-### Reference Images
-Add reference images to `backend/style_references/` to improve style consistency.
-
-### API Configuration
-Update `backend/app.py` to modify API settings, prompts, or processing logic.
-
-## 📊 Performance
-
-- **Processing Time**: ~2-3 seconds per image per style
-- **Image Quality**: High-resolution 2:3 portrait format
-- **Batch Processing**: Efficient handling of multiple images
-- **Memory Usage**: Optimized for production deployment
-
-## 🔒 Security
-
-- **API Key Protection**: Environment variable storage
-- **Input Validation**: Secure file upload handling
-- **CORS Configuration**: Proper cross-origin setup
-- **Error Handling**: Graceful failure management
-
-## 🐛 Troubleshooting
+## 🔧 Troubleshooting
 
 ### Common Issues
-- **API Key Errors**: Verify GEMINI_API_KEY in .env file
-- **Port Conflicts**: Change port in app.py if 5001 is in use
-- **Browser Caching**: Hard refresh (Ctrl+F5) to load latest JavaScript
-- **Image Upload Issues**: Check file size and format compatibility
 
-### Debug Mode
-Enable debug logging in `backend/app.py` for detailed error information.
+**"Python 3 not found"**
+- Install Python 3 from https://www.python.org/downloads/
+- Make sure to check "Add Python to PATH" during installation
 
-## 📈 Roadmap
+**"pip3 not found"**
+- Install pip3: `python3 -m ensurepip --upgrade`
+- Or install via package manager (Homebrew on Mac)
 
-### v1.1 (Planned)
-- [ ] Additional style categories
-- [ ] Batch style processing optimization
-- [ ] User authentication system
-- [ ] Style preview functionality
+**"API key not working"**
+- Make sure you've replaced `your_api_key_here` in the `.env` file
+- Verify your API key is active at https://makersuite.google.com/app/apikey
+- Check that the `.env` file is in the `backend/` directory
 
-### v1.2 (Future)
-- [ ] Custom style creation interface
-- [ ] API rate limiting and optimization
-- [ ] Cloud deployment support
-- [ ] Advanced text positioning controls
+**"Server won't start"**
+- Make sure port 5001 is not in use by another application
+- Check that all Python packages are installed correctly
+- Verify the `.env` file exists and has a valid API key
 
-## 🤝 Contributing
+**"Images not generating"**
+- Check your internet connection
+- Verify your Gemini API key has sufficient quota
+- Check the browser console for error messages
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+### Getting Help
 
-## 📄 License
+1. Check the browser console (F12) for error messages
+2. Check the terminal where the server is running for backend errors
+3. Verify all files are in the correct locations
+4. Make sure the `.env` file is properly configured
 
-This project is proprietary software. All rights reserved.
+## 📝 Usage Tips
 
-## 🆘 Support
+1. **Upload Images** - Use single images or batch upload multiple files
+2. **Add Text** - Enter team scores or highlight descriptions
+3. **Select Styles** - Choose from 27+ available styles
+4. **Generate** - Click "Generate Selected" for specific styles or "Test All Styles" for everything
+5. **Download** - Click individual download buttons or use "Download All"
 
-For technical support or feature requests, please contact the development team.
+## 🎉 Enjoy!
 
----
-
-**Version**: 1.0  
-**Last Updated**: September 24, 2025  
-**Status**: Stable Release
+The Fubo Thumbnail Style Generator v2.0 is ready to create amazing sports thumbnails. Have fun experimenting with different styles and creating professional-quality images!
